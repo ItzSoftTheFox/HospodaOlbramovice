@@ -4,15 +4,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Restaurace a ubytování U Matesa v Olbramovicích. Nabízíme denní menu, ubytování, pronájem sálu pro plesy a salonek pro oslavy. Přijďte k nám!">
-    <meta name="keywords" content="restaurace Olbramovice, ubytování Olbramovice, penzion U Matesa, denní menu Moravský Krumlov, pronájem sálu, rodinné oslavy">
-    <title>Restaurace a ubytování U Matesa Olbramovice</title>
+    <meta name="description" content="Restaurace a ubytování U Matesa v Olbramovicích. Nabízíme poctivou domácí kuchyni, denní menu, komfortní ubytování a pronájem sálu pro plesy či rodinné oslavy.">
+    <meta name="keywords" content="restaurace Olbramovice, ubytování Olbramovice, penzion U Matesa, denní menu Moravský Krumlov, pronájem sálu na ples, rodinné oslavy Olbramovice, svatby Olbramovice">
+    <title>U Matesa Olbramovice | Restaurace, Ubytování a Společenský sál</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/Olbramovice_Logo.png">
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Restaurace a ubytování U Matesa",
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b",
+      "@id": "",
+      "url": "https://www.umatesa-olbramovice.cz",
+      "telephone": "+420732899699",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Olbramovice 154",
+        "addressLocality": "Olbramovice",
+        "postalCode": "671 76",
+        "addressCountry": "CZ"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 48.995, 
+        "longitude": 16.402
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Monday",
+          "opens": "11:00",
+          "closes": "14:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"],
+          "opens": ["11:00", "17:00"],
+          "closes": ["14:00", "22:00"]
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Friday",
+          "opens": ["11:00", "17:00"],
+          "closes": ["14:00", "23:59"]
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "17:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "17:00",
+          "closes": "22:00"
+        }
+      ],
+      "servesCuisine": "Czech",
+      "priceRange": "$$"
+    }
+    </script>
     
     <!-- Tailwind CSS přes CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Google Fonts: Inter pro text a Playfair Display pro eleganci nadpisů -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- fslightbox for gallery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fslightbox/3.0.9/index.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -21,7 +89,7 @@
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         serif: ['Playfair Display', 'serif'],
-                    },
+                },
                     colors: {
                         'mates-primary': '#78350f', // Teplá hnědá
                         'mates-accent': '#92400e',
@@ -42,6 +110,38 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Skeleton Loading Effect */
+        .skeleton {
+            background-color: #f5f5f4; /* stone-100 */
+            position: relative;
+            overflow: hidden;
+        }
+        .skeleton::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            transform: translateX(-100%);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+
+        /* Back to top button */
+        #back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        #back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
     </style>
 </head>
 <body class="bg-stone-50 text-stone-900 font-sans antialiased">
@@ -50,7 +150,8 @@
     <nav class="fixed w-full z-50 bg-stone-50/90 backdrop-blur-md shadow-sm border-b border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center">
-                <div class="flex-shrink-0">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <img src="img/Olbramovice_Logo.png" alt="Logo U Matesa" class="h-12 w-auto">
                     <span class="font-serif text-2xl font-bold text-amber-900">U Matesa</span>
                 </div>
                 <!-- Desktop Menu -->
@@ -58,6 +159,7 @@
                     <a href="#domu" class="hover:text-amber-700 transition">Domů</a>
                     <a href="#sluzby" class="hover:text-amber-700 transition">Služby</a>
                     <a href="#prostory" class="hover:text-amber-700 transition">Prostory</a>
+                    <a href="#galerie" class="hover:text-amber-700 transition">Galerie</a>
                     <a href="#kariera" class="hover:text-amber-700 transition">Kariéra</a>
                     <a href="#kontakt" class="hover:text-amber-700 transition">Kontakt</a>
                 </div>
@@ -74,6 +176,7 @@
             <a href="#domu" class="block text-lg font-medium">Domů</a>
             <a href="#sluzby" class="block text-lg font-medium">Služby</a>
             <a href="#prostory" class="block text-lg font-medium">Prostory</a>
+            <a href="#galerie" class="block text-lg font-medium">Galerie</a>
             <a href="#kariera" class="block text-lg font-medium">Kariéra</a>
             <a href="#kontakt" class="block text-lg font-medium">Kontakt</a>
         </div>
@@ -107,21 +210,25 @@
         <div class="grid md:grid-cols-3 gap-12 text-center">
             <div class="reveal">
                 <div class="text-amber-800 mb-4 flex justify-center">
-                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <i data-lucide="utensils" class="w-12 h-12"></i>
                 </div>
                 <h3 class="text-2xl font-serif mb-4">Gastronomie</h3>
-                <p class="text-stone-600">Denní menu, stálá karta a sezónní speciality připravované z čerstvých surovin.</p>
+                <p class="text-stone-600 mb-6">Denní menu, stálá karta a sezónní speciality připravované z čerstvých surovin.</p>
+                <a href="https://www.facebook.com/pizzaumatesa/?locale=cs_CZ" target="_blank" class="inline-flex items-center gap-2 text-amber-800 font-semibold hover:text-amber-900 transition underline underline-offset-4 decoration-amber-200 hover:decoration-amber-800">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    Dnešní menu na Facebooku
+                </a>
             </div>
             <div class="reveal">
                 <div class="text-amber-800 mb-4 flex justify-center">
-                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <i data-lucide="bed" class="w-12 h-12"></i>
                 </div>
                 <h3 class="text-2xl font-serif mb-4">Ubytování</h3>
                 <p class="text-stone-600">Komfortní pokoje pro turisty, obchodní cestující i svatební hosty přímo u nás.</p>
             </div>
             <div class="reveal">
                 <div class="text-amber-800 mb-4 flex justify-center">
-                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <i data-lucide="truck" class="w-12 h-12"></i>
                 </div>
                 <h3 class="text-2xl font-serif mb-4">Catering</h3>
                 <p class="text-stone-600">Profesionální zajištění jídla a pití pro vaše akce u nás i na externích místech.</p>
@@ -168,26 +275,157 @@
         </div>
     </section>
 
+    <!-- Galerie -->
+    <section id="galerie" class="py-24 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl text-amber-900 mb-4">Momentky z našich akcí</h2>
+                <div class="w-20 h-1 bg-amber-800 mx-auto mb-8"></div>
+                
+                <!-- Filtry -->
+                <div class="flex justify-center gap-4 mb-12 flex-wrap">
+                    <button data-filter="all" class="filter-btn active bg-amber-800 text-white px-6 py-2 rounded-full transition hover:bg-amber-900">Vše</button>
+                    <button data-filter="2026" class="filter-btn bg-stone-100 text-stone-600 px-6 py-2 rounded-full transition hover:bg-stone-200">2026</button>
+                    <button data-filter="2025" class="filter-btn bg-stone-100 text-stone-600 px-6 py-2 rounded-full transition hover:bg-stone-200">2025</button>
+                </div>
+            </div>
+
+            <!-- Mřížka fotek -->
+            <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
+                <!-- Foto 1 (2026) -->
+                <a href="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200" data-fslightbox="gallery" class="gallery-item skeleton relative aspect-video overflow-hidden rounded-xl shadow-sm group" data-year="2026">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=800" alt="Interiér restaurace U Matesa Olbramovice - firemní akce" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 opacity-0 onload-fade-in" onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('skeleton')">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+                    </div>
+                </a>
+                <!-- Foto 2 (2026) -->
+                <a href="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=1200" data-fslightbox="gallery" class="gallery-item skeleton relative aspect-video overflow-hidden rounded-xl shadow-sm group" data-year="2026">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800" alt="Profesionální catering a občerstvení Olbramovice" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 opacity-0" onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('skeleton')">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+                    </div>
+                </a>
+                <!-- Foto 3 (2025) -->
+                <a href="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1200" data-fslightbox="gallery" class="gallery-item skeleton relative aspect-video overflow-hidden rounded-xl shadow-sm group" data-year="2025">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=800" alt="Svatební hostina v sále restaurace U Matesa" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 opacity-0" onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('skeleton')">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+                    </div>
+                </a>
+                <!-- Foto 4 (2026) -->
+                <a href="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&q=80&w=1200" data-fslightbox="gallery" class="gallery-item skeleton relative aspect-video overflow-hidden rounded-xl shadow-sm group" data-year="2026">
+                    <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&q=80&w=800" alt="Bar a nápojový lístek restaurace Olbramovice" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 opacity-0" onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('skeleton')">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+                    </div>
+                </a>
+                <!-- Foto 5 (2025) -->
+                <a href="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&q=80&w=1200" data-fslightbox="gallery" class="gallery-item skeleton relative aspect-video overflow-hidden rounded-xl shadow-sm group" data-year="2025">
+                    <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&q=80&w=800" alt="Rodinná oslava v salonku U Matesa Olbramovice" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 opacity-0" onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('skeleton')">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+                    </div>
+                </a>
+                <!-- Foto 6 (2026) -->
+                <a href="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&q=80&w=1200" data-fslightbox="gallery" class="gallery-item skeleton relative aspect-video overflow-hidden rounded-xl shadow-sm group" data-year="2026">
+                    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&q=80&w=800" alt="Večerní posezení v restauraci Olbramovice" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 opacity-0" onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('skeleton')">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+                    </div>
+                </a>
+                <!-- Foto 7 (2025) - Skryté -->
+                <a href="https://images.unsplash.com/photo-1530103043960-ef38714abb15?auto=format&fit=crop&q=80&w=1200" data-fslightbox="gallery" class="gallery-item skeleton hidden relative aspect-video overflow-hidden rounded-xl shadow-sm group" data-year="2025">
+                    <img src="https://images.unsplash.com/photo-1530103043960-ef38714abb15?auto=format&fit=crop&q=80&w=800" alt="Kulturní akce a koncerty v sále Olbramovice" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 opacity-0" onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('skeleton')">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+                    </div>
+                </a>
+                <!-- Foto 8 (2026) - Skryté -->
+                <a href="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=1200" data-fslightbox="gallery" class="gallery-item skeleton hidden relative aspect-video overflow-hidden rounded-xl shadow-sm group" data-year="2026">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=800" alt="Ukázka poctivé domácí kuchyně U Matesa" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 opacity-0" onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('skeleton')">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+                    </div>
+                </a>
+                <!-- Foto 9 (2025) - Skryté -->
+                <a href="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&q=80&w=1200" data-fslightbox="gallery" class="gallery-item skeleton hidden relative aspect-video overflow-hidden rounded-xl shadow-sm group" data-year="2025">
+                    <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&q=80&w=800" alt="Zahradní terasa restaurace U Matesa Olbramovice" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 opacity-0" onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('skeleton')">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Tlačítko pro rozšíření / zmenšení -->
+            <div class="text-center mt-12 reveal">
+                <button id="show-all-btn" class="bg-stone-100 hover:bg-stone-200 text-amber-900 px-10 py-4 rounded-md transition font-semibold uppercase tracking-widest border border-stone-200">
+                    Zobrazit celou galerii
+                </button>
+            </div>
+        </div>
+    </section>
+
     <!-- Kariéra -->
-    <section id="kariera" class="py-24 px-4 bg-amber-900 text-stone-50">
-        <div class="max-w-4xl mx-auto text-center reveal">
-            <h2 class="font-serif text-4xl mb-6">Přidej se do našeho týmu</h2>
-            <p class="text-xl mb-8 font-light italic">"Nehledáme jen hotové profíky, hledáme lidi s chutí do práce. Všechno ostatní tě naučíme."</p>
-            <div class="bg-white/10 p-8 rounded-lg border border-white/20 inline-block text-left max-w-2xl">
-                <h4 class="text-xl font-bold mb-4 border-b border-white/20 pb-2">Hledáme kolegy na pozice:</h4>
-                <ul class="space-y-3">
-                    <li class="flex items-start tracking-wide">
-                        <span class="mr-2 text-amber-400">✔</span> Pomocná síla v kuchyni / Brigádník na plac
-                    </li>
-                    <li class="flex items-start tracking-wide">
-                        <span class="mr-2 text-amber-400">✔</span> Možnost zaučení pro každého se zájmem o gastro
-                    </li>
-                    <li class="flex items-start tracking-wide">
-                        <span class="mr-2 text-amber-400">✔</span> Férové ohodnocení a přátelský kolektiv
-                    </li>
-                </ul>
-                <div class="mt-8 text-center sm:text-left">
-                    <p class="font-semibold">Zavolej nám na: <a href="tel:732899699" class="underline hover:text-amber-300">732 899 699</a></p>
+    <section id="kariera" class="py-24 px-4 bg-stone-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-stretch gap-16">
+                <!-- Vizuální strana -->
+                <div class="lg:w-1/2 reveal relative flex">
+                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl aspect-[4/5] w-full">
+                        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&q=80&w=800" alt="Práce v týmu U Matesa" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 right-8">
+                            <p class="text-white text-xl italic font-serif leading-relaxed">
+                                "Nehledáme jen hotové profíky, hledáme lidi s chutí do práce. Všechno ostatní tě naučíme."
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Dekorační prvek -->
+                    <div class="absolute -bottom-6 -right-6 w-64 h-64 bg-amber-100 rounded-full -z-0 opacity-50 blur-3xl"></div>
+                </div>
+
+                <!-- Textová strana -->
+                <div class="lg:w-1/2 reveal flex flex-col">
+                    <div>
+                        <div class="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-widest text-amber-900 uppercase bg-amber-100 rounded-full">
+                            Kariéra
+                        </div>
+                        <h2 class="font-serif text-4xl md:text-5xl text-amber-900 mb-8">Přidejte se do našeho týmu</h2>
+                        <p class="text-stone-600 text-lg mb-10 leading-relaxed">
+                            Jsme hrdí na naši rodinnou atmosféru a poctivý přístup ke gastronomii. Hledáme kolegy, pro které je spokojenost hosta na prvním místě a kteří se chtějí podílet na budování místa, kam se lidé rádi vrací.
+                        </p>
+
+                        <div class="space-y-8 mb-12">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white shadow-md flex items-center justify-center text-amber-800 flex-shrink-0">
+                                    <i data-lucide="users" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-serif text-stone-900 mb-2">Hledáme kolegy na pozice</h4>
+                                    <p class="text-stone-600">Pomocná síla v kuchyni / Brigádník na plac (vhodné i pro studenty).</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white shadow-md flex items-center justify-center text-amber-800 flex-shrink-0">
+                                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-serif text-stone-900 mb-2">Co nabízíme</h4>
+                                    <p class="text-stone-600">Férové ohodnocení, přátelský kolektiv a možnost profesního růstu.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto p-8 bg-amber-900 rounded-2xl shadow-xl text-white">
+                        <h4 class="text-2xl font-serif mb-4">Zaujala vás naše nabídka?</h4>
+                        <p class="mb-6 text-amber-100 opacity-90">Zavolej nám a domluvte si osobní schůzku. Těšíme se na vás!</p>
+                        <a href="tel:732899699" class="inline-flex items-center gap-3 bg-white text-amber-900 px-8 py-4 rounded-md transition font-bold uppercase tracking-widest hover:bg-stone-100 group">
+                            <i data-lucide="phone" class="w-5 h-5 transition-transform group-hover:scale-110"></i>
+                            732 899 699
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -197,51 +435,72 @@
     <section id="kontakt" class="py-24 px-4 max-w-7xl mx-auto">
         <div class="grid md:grid-cols-2 gap-16">
             <!-- Kontakt -->
-            <div class="reveal">
-                <h2 class="font-serif text-4xl text-amber-900 mb-8">Kde nás najdete</h2>
-                <div class="space-y-6 text-lg">
-                    <div class="flex items-start">
-                        <span class="text-amber-800 mr-4 font-bold text-xl">📍</span>
-                        <p>Olbramovice 154,<br> 671 76 Olbramovice u Moravského Krumlova</p>
-                    </div>
-                    <div class="flex items-start">
-                        <span class="text-amber-800 mr-4 font-bold text-xl">📞</span>
-                        <div>
-                            <a href="tel:732899699" class="block hover:text-amber-700">732 899 699</a>
-                            <a href="tel:602222651" class="block hover:text-amber-700">602 222 651</a>
+            <div class="reveal flex flex-col">
+                <div>
+                    <h2 class="font-serif text-4xl text-amber-900 mb-8">Kde nás najdete</h2>
+                    <div class="space-y-6 text-lg">
+                        <div class="flex items-start">
+                            <i data-lucide="map-pin" class="text-amber-800 mr-4 w-6 h-6 flex-shrink-0 mt-1"></i>
+                            <p>Olbramovice 154,<br> 671 76 Olbramovice u Moravského Krumlova</p>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-lucide="phone" class="text-amber-800 mr-4 w-6 h-6 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <a href="tel:732899699" class="block hover:text-amber-700">732 899 699</a>
+                                <a href="tel:602222651" class="block hover:text-amber-700">602 222 651</a>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <!-- Mini mapa / placeholder -->
-                <div class="mt-8 bg-stone-200 h-64 rounded-lg flex items-center justify-center text-stone-500 overflow-hidden border border-stone-300">
-                    <!-- Tady by byl reálný iFrame z Mapy.cz nebo Google Maps -->
-                    <span class="px-4 text-center">Interaktivní mapa Olbramovice 154</span>
+                <!-- Interaktivní mapa -->
+                <div class="mt-auto pt-8">
+                    <div class="bg-stone-200 h-72 rounded-xl overflow-hidden shadow-sm border border-stone-300">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2616.48866753738!2d16.39999097686522!3d48.99505707135061!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4712ce627d3b0c51%3A0x868c66a4a6e38257!2sOlbramovice%20154%2C%20671%2076%20Olbramovice!5e0!3m2!1scs!2scz!4v1700000000000!5m2!1scs!2scz" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
                 </div>
             </div>
 
             <!-- Otevíračka -->
-            <div class="bg-stone-100 p-8 md:p-12 rounded-2xl reveal">
-                <h2 class="font-serif text-3xl text-amber-900 mb-8">Otevírací doba</h2>
-                <div class="space-y-4 border-t border-stone-200 pt-6">
-                    <div class="flex justify-between border-b border-stone-200 pb-2">
-                        <span class="font-semibold">Pondělí</span>
-                        <span>11:00 – 14:00</span>
-                    </div>
-                    <div class="flex justify-between border-b border-stone-200 pb-2">
-                        <span class="font-semibold">Úterý – Čtvrtek</span>
-                        <span>11:00 – 14:00 | 17:00 – 22:00</span>
-                    </div>
-                    <div class="flex justify-between border-b border-stone-200 pb-2 text-amber-900">
-                        <span class="font-bold font-semibold uppercase">Pátek</span>
-                        <span class="font-bold">11:00 – 14:00 | 17:00 – 23:59</span>
-                    </div>
-                    <div class="flex justify-between border-b border-stone-200 pb-2 text-amber-900">
-                        <span class="font-bold font-semibold uppercase">Sobota</span>
-                        <span class="font-bold">17:00 – 00:00</span>
-                    </div>
-                    <div class="flex justify-between border-b border-stone-200 pb-2">
-                        <span class="font-semibold text-stone-500">Neděle</span>
-                        <span>17:00 – 22:00</span>
+            <div class="bg-stone-100 p-8 md:p-12 rounded-2xl reveal flex flex-col justify-between">
+                <div>
+                    <h2 class="font-serif text-3xl text-amber-900 mb-8">Otevírací doba</h2>
+                    <div class="space-y-4 border-t border-stone-200 pt-6">
+                        <div class="flex justify-between border-b border-stone-200 pb-2">
+                            <span class="font-semibold">Pondělí</span>
+                            <span>11:00 až 14:00</span>
+                        </div>
+                        <div class="flex justify-between border-b border-stone-200 pb-2">
+                            <span class="font-semibold">Úterý</span>
+                            <span>11:00 až 14:00, 17:00 až 22:00</span>
+                        </div>
+                        <div class="flex justify-between border-b border-stone-200 pb-2">
+                            <span class="font-semibold">Středa</span>
+                            <span>11:00 až 14:00, 17:00 až 22:00</span>
+                        </div>
+                        <div class="flex justify-between border-b border-stone-200 pb-2">
+                            <span class="font-semibold">Čtvrtek</span>
+                            <span>11:00 až 14:00, 17:00 až 22:00</span>
+                        </div>
+                        <div class="flex justify-between border-b border-stone-200 pb-2">
+                            <span class="font-semibold">Pátek</span>
+                            <span>11:00 až 14:00, 17:00 až 23:59</span>
+                        </div>
+                        <div class="flex justify-between border-b border-stone-200 pb-2">
+                            <span class="font-semibold">Sobota</span>
+                            <span>17:00 až 0:00</span>
+                        </div>
+                        <div class="flex justify-between border-b border-stone-200 pb-2">
+                            <span class="font-semibold">Neděle</span>
+                            <span>17:00 až 22:00</span>
+                        </div>
                     </div>
                 </div>
                 <p class="mt-8 text-sm text-stone-500 italic text-center">* Otevírací doba se může lišit během soukromých akcí.</p>
@@ -251,18 +510,40 @@
 
     <!-- Footer -->
     <footer class="bg-stone-900 text-stone-400 py-12 px-4 text-center">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="font-serif text-2xl text-white mb-6">U Matesa</h2>
-            <p class="mb-8">© <span id="year"></span> Restaurace U Matesa Olbramovice. Všechna práva vyhrazena.</p>
-            <div class="flex justify-center space-x-6">
-                <a href="#" class="hover:text-white transition">Facebook</a>
-                <a href="#" class="hover:text-white transition">Instagram</a>
+        <div class="max-w-7xl mx-auto flex flex-col items-center">
+            <h2 class="font-serif text-2xl text-white mb-6 text-center">U Matesa</h2>
+            <p class="mb-8 text-center">© <span id="year"></span> Restaurace U Matesa Olbramovice. Všechna práva vyhrazena.</p>
+            <div class="w-full flex justify-center">
+                <a href="https://www.facebook.com/pizzaumatesa/?locale=cs_CZ" target="_blank" class="hover:text-white transition inline-block text-center">
+                    Facebook
+                </a>
             </div>
         </div>
     </footer>
 
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 z-50 bg-amber-900 text-white p-4 rounded-full shadow-2xl hover:bg-amber-800 transition-all focus:outline-none group">
+        <i data-lucide="arrow-up" class="w-6 h-6 transition-transform group-hover:-translate-y-1"></i>
+    </button>
+
     <!-- JavaScript -->
     <script>
+        // Inicializace Lucide ikon
+        lucide.createIcons();
+
+        // Back to Top Logic
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
         // Nastavení aktuálního roku ve footeru
         document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -293,6 +574,81 @@
         }, observerOptions);
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Galerie - Filtrování a Rozbalování
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const showAllBtn = document.getElementById('show-all-btn');
+        
+        let currentFilter = 'all';
+        let isExpanded = false;
+        const INITIAL_LIMIT = 8;
+
+        function updateGallery() {
+            let visibleCount = 0;
+            
+            galleryItems.forEach(item => {
+                const itemYear = item.getAttribute('data-year');
+                const matchesFilter = currentFilter === 'all' || currentFilter === itemYear;
+                
+                if (matchesFilter) {
+                    if (isExpanded || visibleCount < INITIAL_LIMIT) {
+                        item.classList.remove('hidden');
+                        visibleCount++;
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+
+            // Update button text and visibility
+            const totalMatching = Array.from(galleryItems).filter(item => 
+                currentFilter === 'all' || item.getAttribute('data-year') === currentFilter
+            ).length;
+
+            if (totalMatching <= INITIAL_LIMIT) {
+                showAllBtn.parentElement.classList.add('hidden');
+            } else {
+                showAllBtn.parentElement.classList.remove('hidden');
+                showAllBtn.textContent = isExpanded ? 'Zobrazit méně' : 'Zobrazit celou galerii';
+            }
+
+            // Refresh lightbox to recognize visible items
+            if (typeof refreshFsLightbox === 'function') {
+                refreshFsLightbox();
+            }
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button styling
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-amber-800', 'text-white');
+                    b.classList.add('bg-stone-100', 'text-stone-600');
+                });
+                btn.classList.add('active', 'bg-amber-800', 'text-white');
+                btn.classList.remove('bg-stone-100', 'text-stone-600');
+
+                currentFilter = btn.getAttribute('data-filter');
+                updateGallery();
+            });
+        });
+
+        showAllBtn.addEventListener('click', () => {
+            if (isExpanded) {
+                isExpanded = false;
+                // Scroll back to gallery top
+                document.getElementById('galerie').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                isExpanded = true;
+            }
+            updateGallery();
+        });
+
+        // Inicializace
+        updateGallery();
     </script>
 </body>
 </html>
